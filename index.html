@@ -1,12 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Rea2Seg project page for reasoning-based image segmentation.">
+  <meta name="description" content="Rea2Seg project page.">
   <meta property="og:title" content="Rea2Seg">
-  <meta property="og:description" content="A unified candidate mask generation and selection framework for reasoning-based segmentation.">
-  <meta property="og:image" content="static/images/rea2seg_teaser_placeholder.svg">
+  <meta property="og:description" content="A unified candidate mask generation and selection framework for reasoning segmentation.">
   <meta property="og:type" content="website">
 
   <title>Rea2Seg</title>
@@ -18,7 +17,7 @@
   <link rel="stylesheet" href="static/css/index.css">
   <style>
     .project-section {
-      padding: 3rem 1.5rem;
+      padding: 5rem 1.5rem;
     }
 
     .placeholder-figure {
@@ -30,6 +29,11 @@
       padding: 1rem;
     }
 
+    .placeholder-figure.placeholder-figure--compact {
+      margin: 2.5rem auto 1.5rem;
+      max-width: 88%;
+    }
+
     .placeholder-figure img {
       width: 100%;
       display: block;
@@ -37,12 +41,21 @@
     }
 
     .table-container {
-      margin-top: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .table-container .table th,
+    .table-container .table td {
+      color: #0f172a;
+      font-size: 1.18rem;
+      padding: 0.75rem 0.85rem;
+      vertical-align: middle;
     }
 
     .table caption {
       caption-side: top;
-      color: #1e293b;
+      color: #0f172a;
+      font-size: 1.35rem;
       font-weight: 700;
       margin-bottom: 0.75rem;
       text-align: left;
@@ -50,7 +63,36 @@
 
     .highlight-row {
       background: #f0fdf4;
+    }
+
+    .table-container .table .best {
       font-weight: 700;
+    }
+
+    .table-container .table .second-best {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .sgdr-summary-table {
+      table-layout: fixed;
+    }
+
+    .sgdr-summary-table th:nth-child(1),
+    .sgdr-summary-table td:nth-child(1) {
+      width: 16%;
+    }
+
+    .sgdr-summary-table th:nth-child(2),
+    .sgdr-summary-table td:nth-child(2) {
+      width: 60%;
+    }
+
+    .sgdr-summary-table th:nth-child(3),
+    .sgdr-summary-table td:nth-child(3) {
+      width: 24%;
+      text-align: center;
+      white-space: nowrap;
     }
 
     .bibtex-box {
@@ -59,6 +101,135 @@
       color: #e2e8f0;
       padding: 1.25rem;
       white-space: pre-wrap;
+    }
+
+    .contribution-highlights {
+      margin-bottom: 2rem;
+    }
+
+    .contribution-card-link {
+      display: block;
+      height: 100%;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .contribution-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      height: 100%;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      border-top: 4px solid #e2e8f0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contribution-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
+    }
+
+    .contribution-card.card-framework { border-top-color: #2563eb; }
+    .contribution-card.card-benchmark { border-top-color: #7c3aed; }
+    .contribution-card.card-dataset   { border-top-color: #059669; }
+
+    .contribution-card .contribution-icon {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .contribution-card.card-framework .contribution-icon { color: #2563eb; }
+    .contribution-card.card-benchmark .contribution-icon { color: #7c3aed; }
+    .contribution-card.card-dataset   .contribution-icon { color: #059669; }
+
+    .contribution-card .contribution-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+    }
+
+    .contribution-card.card-framework .contribution-label { color: #2563eb; }
+    .contribution-card.card-benchmark .contribution-label { color: #7c3aed; }
+    .contribution-card.card-dataset   .contribution-label { color: #059669; }
+
+    .contribution-card .contribution-name {
+      color: #1e293b;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .contribution-card .contribution-desc {
+      color: #475569;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .abstract-keyword {
+      color: #1e293b;
+      font-weight: 700;
+    }
+
+    /* Abstract body: darker, larger, more readable */
+    #abstract .content {
+      color: #0f172a;
+      font-size: 1.18rem;
+      line-height: 1.9;
+      text-align: justify;
+    }
+
+    #abstract .content p {
+      margin-bottom: 1.4rem;
+    }
+
+    #abstract .content strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    /* Summary of ReasonSeg-SGDR table */
+    .sgdr-summary-table th,
+    .sgdr-summary-table td {
+      vertical-align: middle;
+    }
+
+    .sgdr-summary-table thead th {
+      background: #eef2ff;
+      color: #1e293b;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border-bottom: 2px solid #2563eb;
+    }
+
+    .sgdr-summary-table tbody td:first-child {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .sgdr-summary-table tbody td:last-child {
+      font-weight: 700;
+      color: #2563eb;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Performance tables */
+    #performance .table-container {
+      overflow-x: auto;
+    }
+
+    #performance .table-container + .table-container {
+      margin-top: 3.5rem;
+    }
+
+    #performance .table-container .table th,
+    #performance .table-container .table td {
+      white-space: nowrap;
     }
   </style>
 </head>
@@ -69,7 +240,7 @@
         <div class="columns is-centered">
           <div class="column has-text-centered">
             <h1 class="title is-1 publication-title">Rea<sup>2</sup>Seg</h1>
-            <h2 class="subtitle is-4">Reasoning-Based Segmentation via Candidate Mask Generation and Selection</h2>
+            <h2 class="subtitle is-4">Segmentation via Candidate Discovery and Comparative Reasoning</h2>
 
             <div class="publication-links">
               <span class="link-block">
@@ -85,22 +256,19 @@
                 </a>
               </span>
               <span class="link-block">
-                <a href="#" class="external-link button is-normal is-rounded is-dark">
+                <a href="https://huggingface.co/datasets/snowball521/Rea2Seg-16K" class="external-link button is-normal is-rounded is-dark" target="_blank" rel="noopener noreferrer">
                   <span class="icon"><i class="fas fa-database"></i></span>
                   <span>Dataset</span>
                 </a>
               </span>
               <span class="link-block">
-                <a href="#" class="external-link button is-normal is-rounded is-dark">
+                <a href="https://huggingface.co/datasets/snowball521/ReasonSeg-SGDR" class="external-link button is-normal is-rounded is-dark" target="_blank" rel="noopener noreferrer">
                   <span class="icon"><i class="fas fa-chart-line"></i></span>
                   <span>Bench</span>
                 </a>
               </span>
             </div>
 
-            <div class="publication-banner placeholder-figure">
-              <img src="static/images/rea2seg_teaser_placeholder.svg" alt="Rea2Seg teaser placeholder">
-            </div>
           </div>
         </div>
       </div>
@@ -110,6 +278,42 @@
   <section class="section project-section" id="abstract">
     <div class="container is-max-desktop">
       <h2 class="title is-3">Abstract</h2>
+
+      <div class="contribution-highlights">
+        <div class="columns is-multiline is-centered">
+          <div class="column is-4">
+            <a href="#method-overview" class="contribution-card-link">
+              <div class="contribution-card card-framework">
+                <span class="contribution-icon"><i class="fas fa-project-diagram"></i></span>
+                <span class="contribution-label">Framework</span>
+                <p class="contribution-name">Rea<sup>2</sup>Seg</p>
+                <p class="contribution-desc">Attention-driven candidate mask generation and reasoning-based mask scoring</p>
+              </div>
+            </a>
+          </div>
+          <div class="column is-4">
+            <a href="#reasonseg-sgdr-overview" class="contribution-card-link">
+              <div class="contribution-card card-benchmark">
+                <span class="contribution-icon"><i class="fas fa-chart-bar"></i></span>
+                <span class="contribution-label">Benchmark</span>
+                <p class="contribution-name">ReasonSeg-SGDR</p>
+                <p class="contribution-desc">Multi-dimensional evaluation of perception, grounding, and reasoning</p>
+              </div>
+            </a>
+          </div>
+          <div class="column is-4">
+            <a href="#rea2seg-16k-sample-demo" class="contribution-card-link">
+              <div class="contribution-card card-dataset">
+                <span class="contribution-icon"><i class="fas fa-database"></i></span>
+                <span class="contribution-label">Dataset</span>
+                <p class="contribution-name">Rea<sup>2</sup>Seg-16K</p>
+                <p class="contribution-desc">16K reasoning segmentation samples with chain-of-thought annotations</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
       <div class="content is-size-5">
         <p>
           The rapid development of pretrained foundation models has enabled more general image segmentation.
@@ -117,7 +321,7 @@
           queries that require high-level reasoning. Despite promising progress, existing methods are often
           constrained by limited training data and the gap between MLLMs and mask generation modules. To better
           transfer MLLMs' perception and reasoning ability to complex reasoning-based segmentation tasks, we propose
-          a two-stage framework, Rea<sup>2</sup>Seg, for mask generation and selection.
+          <strong>a two-stage framework, Rea<sup>2</sup>Seg</strong>, for mask generation and selection.
         </p>
         <p>
           Specifically, the framework first identifies potential regions as candidate masks based on the attention
@@ -128,20 +332,19 @@
         </p>
         <p>
           We also observe that a large portion of questions in existing benchmarks focus on commonsense reasoning
-          and do not fully require joint visual observation and reasoning. To address this issue, we introduce a new
-          benchmark, ReasonSeg-SGDR, which comprehensively evaluates a model's perception, grounding, and reasoning
+          and do not fully require joint visual observation and reasoning. To address this issue, we introduce
+          <strong>a new benchmark, ReasonSeg-SGDR</strong>, which comprehensively evaluates a model's perception, grounding, and reasoning
           abilities across multiple dimensions, including discriminative recognition, spatial reasoning, geometric
           reasoning, and multi-step reasoning, with fine-grained mask annotations.
         </p>
         <p>
-          In addition, we collect a 16K-sample training dataset for reasoning segmentation with detailed
+          In addition, we collect <strong>a 16K-sample training dataset, Rea<sup>2</sup>Seg-16K</strong>, for reasoning segmentation with detailed
           chain-of-thought annotations. We further convert this dataset into a mask-scoring dataset to enhance
-          MLLMs' ability to jointly understand language queries and visual masks, reason over them, and assign
-          accurate mask scores.
+          MLLMs' ability to jointly interpret multimodal queries and candidate masks, and to assign scores through
+          reasoning.
         </p>
         <p>
-          Experimental results on ReasonSeg-SGDR and ReasonSeg demonstrate the effectiveness of Rea<sup>2</sup>Seg
-          as a unified mask generation and selection framework.
+          Experimental results on ReasonSeg-SGDR and ReasonSeg demonstrate the effectiveness of the unified mask generation and selection framework.
         </p>
       </div>
     </div>
@@ -151,7 +354,7 @@
     <div class="container is-max-desktop">
       <h2 class="title is-3">Method Overview</h2>
       <div class="placeholder-figure">
-        <img src="static/images/rea2seg_method_placeholder.svg" alt="Rea2Seg method overview placeholder">
+        <img src="static/images/rea2seg_method.jpg" alt="Rea2Seg method overview">
       </div>
     </div>
   </section>
@@ -160,17 +363,20 @@
     <div class="container is-max-desktop">
       <h2 class="title is-3">ReasonSeg-SGDR Overview</h2>
       <div class="placeholder-figure">
-        <img src="static/images/reasonseg_sgdr_placeholder.svg" alt="ReasonSeg-SGDR benchmark overview placeholder">
+        <img src="static/images/reasonseg_sgdr.jpg" alt="ReasonSeg-SGDR benchmark overview">
       </div>
+    </div>
+  </section>
 
+  <section class="section project-section" id="reasonseg-sgdr-summary">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3">Summary of ReasonSeg-SGDR</h2>
       <div class="table-container">
-        <table class="table is-bordered is-striped is-hoverable is-fullwidth">
-          <caption>Summary of our benchmark.</caption>
+        <table class="table is-bordered is-striped is-hoverable is-fullwidth sgdr-summary-table">
           <thead>
             <tr>
-              <th>Reasoning Types</th>
-              <th>Component Categories</th>
-              <th>Sources</th>
+              <th>Categories</th>
+              <th>Component Types</th>
               <th># Samples</th>
             </tr>
           </thead>
@@ -178,25 +384,21 @@
             <tr>
               <td>Discriminative</td>
               <td>Camouflage, Occlusion, Thin</td>
-              <td>CAMO, OCHuman, ThinObject5K, MMCSBench</td>
               <td>278</td>
             </tr>
             <tr>
               <td>Geometric</td>
               <td>Relative size, Relative position, Ordinal relation, Shared attributes</td>
-              <td>CLEVR-Ref+</td>
               <td>396</td>
             </tr>
             <tr>
               <td>Spatial</td>
               <td>Spatial relation, Relative distance, Counting</td>
-              <td>EntitySeg</td>
               <td>270</td>
             </tr>
             <tr>
               <td>Multi-step</td>
               <td>Visual detail, OCR, Part-instance Relation, Spatial Relation, Comparative, Commonsense</td>
-              <td>MME, VCR, EntitySeg, gRefCOCO, MASKGROUPS-HQ</td>
               <td>245</td>
             </tr>
           </tbody>
@@ -207,24 +409,23 @@
 
   <section class="section project-section" id="rea2seg-16k-sample-demo">
     <div class="container is-max-desktop">
-      <h2 class="title is-3">Rea2Seg-16K Sample Demo</h2>
-      <div class="placeholder-figure">
-        <img src="static/images/rea2seg_16k_placeholder.svg" alt="Rea2Seg-16K sample demo placeholder">
+      <h2 class="title is-3">Rea<sup>2</sup>Seg-16K Dataset Samples</h2>
+      <div class="placeholder-figure placeholder-figure--compact">
+        <img src="static/images/rea2seg_16k.jpg" alt="Rea2Seg-16K dataset samples">
       </div>
     </div>
   </section>
 
   <section class="section project-section" id="performance">
-    <div class="container is-max-widescreen">
+    <div class="container is-max-desktop">
       <h2 class="title is-3">Performance</h2>
 
       <div class="table-container">
         <table class="table is-bordered is-striped is-hoverable is-fullwidth">
-          <caption>Comparison on ReasonSeg-SGDR benchmark.</caption>
+          <caption>Comparison on ReasonSeg-SGDR benchmark (LLaVA).</caption>
           <thead>
             <tr>
               <th rowspan="2">Method</th>
-              <th rowspan="2">Model</th>
               <th colspan="2">Disc.</th>
               <th colspan="2">Geo.</th>
               <th colspan="2">Spatial</th>
@@ -247,57 +448,76 @@
           <tbody>
             <tr>
               <td>LISA</td>
-              <td>LLaVA-v1-7B</td>
               <td>26.9</td><td>16.9</td><td>25.1</td><td>19.3</td><td>28.4</td><td>24.1</td><td>28.4</td><td>19.2</td><td>27.2</td><td>19.9</td>
             </tr>
             <tr>
               <td>CoReS</td>
-              <td>LLaVA-v0-7B</td>
-              <td>34.3</td><td>39.0</td><td>25.3</td><td>17.9</td><td>38.6</td><td>28.9</td><td>34.4</td><td>22.4</td><td>33.2</td><td>27.1</td>
+              <td class="second-best">34.3</td><td class="second-best">39.0</td><td>25.3</td><td>17.9</td><td>38.6</td><td>28.9</td><td>34.4</td><td class="second-best">22.4</td><td>33.2</td><td class="second-best">27.1</td>
             </tr>
             <tr>
               <td>SESAME</td>
-              <td>LLaVA-v1.5-7B</td>
               <td>21.7</td><td>7.3</td><td>25.5</td><td>21.9</td><td>36.0</td><td>28.6</td><td>33.3</td><td>18.7</td><td>29.1</td><td>19.1</td>
             </tr>
             <tr>
               <td>READ</td>
-              <td>LLaVA-v1.5-7B</td>
-              <td>27.6</td><td>15.2</td><td>29.3</td><td>22.7</td><td>46.5</td><td>36.9</td><td>34.8</td><td>21.3</td><td>34.6</td><td>24.0</td>
+              <td>27.6</td><td>15.2</td><td class="second-best">29.3</td><td class="second-best">22.7</td><td class="second-best">46.5</td><td class="second-best">36.9</td><td class="second-best">34.8</td><td>21.3</td><td class="second-best">34.6</td><td>24.0</td>
             </tr>
             <tr class="highlight-row">
               <td>Rea<sup>2</sup>Seg (Top 1)</td>
-              <td>LLaVA-v1.5-7B</td>
-              <td>44.5</td><td>56.1</td><td>60.0</td><td>49.9</td><td>56.4</td><td>48.8</td><td>41.6</td><td>28.7</td><td>50.6</td><td>45.9</td>
+              <td class="best">44.5</td><td class="best">56.1</td><td class="best">60.0</td><td class="best">49.9</td><td class="best">56.4</td><td class="best">48.8</td><td class="best">41.6</td><td class="best">28.7</td><td class="best">50.6</td><td class="best">45.9</td>
             </tr>
             <tr>
-              <td><strong>Rea<sup>2</sup>Seg (Top 3)</strong></td>
-              <td>LLaVA-v1.5-7B</td>
+              <td>Rea<sup>2</sup>Seg (Top 3)</td>
               <td>51.9</td><td>62.3</td><td>64.9</td><td>53.7</td><td>65.6</td><td>57.7</td><td>51.1</td><td>40.7</td><td>58.4</td><td>53.6</td>
             </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-container">
+        <table class="table is-bordered is-striped is-hoverable is-fullwidth">
+          <caption>Comparison on ReasonSeg-SGDR benchmark (Qwen-VL).</caption>
+          <thead>
+            <tr>
+              <th rowspan="2">Method</th>
+              <th colspan="2">Disc.</th>
+              <th colspan="2">Geo.</th>
+              <th colspan="2">Spatial</th>
+              <th colspan="2">Multi.</th>
+              <th colspan="2">Avg.</th>
+            </tr>
+            <tr>
+              <th>gIoU</th>
+              <th>cIoU</th>
+              <th>gIoU</th>
+              <th>cIoU</th>
+              <th>gIoU</th>
+              <th>cIoU</th>
+              <th>gIoU</th>
+              <th>cIoU</th>
+              <th>gIoU</th>
+              <th>cIoU</th>
+            </tr>
+          </thead>
+          <tbody>
             <tr>
               <td>LENS-CoT</td>
-              <td>Qwen2.5-VL-3B</td>
               <td>45.9</td><td>34.5</td><td>46.7</td><td>30.8</td><td>49.3</td><td>39.8</td><td>40.8</td><td>24.0</td><td>45.7</td><td>32.3</td>
             </tr>
             <tr>
               <td>Seg-Zero</td>
-              <td>Qwen2.5-VL-7B</td>
-              <td>45.5</td><td>44.0</td><td>44.0</td><td>48.2</td><td>62.0</td><td>51.3</td><td>51.6</td><td>42.2</td><td>50.7</td><td>46.4</td>
+              <td>45.5</td><td>44.0</td><td>44.0</td><td class="second-best">48.2</td><td class="best">62.0</td><td class="best">51.3</td><td class="best">51.6</td><td class="best">42.2</td><td>50.7</td><td class="second-best">46.4</td>
             </tr>
             <tr>
               <td>GPT-5-mini</td>
-              <td>Qwen2.5-VL-3B</td>
-              <td>51.9</td><td>60.2</td><td>68.3</td><td>29.8</td><td>54.7</td><td>35.9</td><td>43.7</td><td>21.7</td><td>54.7</td><td>36.9</td>
+              <td class="best">51.9</td><td class="best">60.2</td><td class="second-best">68.3</td><td>29.8</td><td>54.7</td><td>35.9</td><td>43.7</td><td>21.7</td><td class="second-best">54.7</td><td>36.9</td>
             </tr>
             <tr class="highlight-row">
               <td>Rea<sup>2</sup>Seg (Top 1)</td>
-              <td>Qwen2.5-VL-3B</td>
-              <td>48.9</td><td>48.8</td><td>73.1</td><td>61.8</td><td>58.8</td><td>49.8</td><td>45.4</td><td>32.2</td><td>56.6</td><td>48.2</td>
+              <td class="second-best">48.9</td><td class="second-best">48.8</td><td class="best">73.1</td><td class="best">61.8</td><td class="second-best">58.8</td><td class="second-best">49.8</td><td class="second-best">45.4</td><td class="second-best">32.2</td><td class="best">56.6</td><td class="best">48.2</td>
             </tr>
             <tr>
-              <td><strong>Rea<sup>2</sup>Seg (Top 3)</strong></td>
-              <td>Qwen2.5-VL-3B</td>
+              <td>Rea<sup>2</sup>Seg (Top 3)</td>
               <td>56.8</td><td>59.4</td><td>78.6</td><td>56.0</td><td>67.6</td><td>62.1</td><td>55.0</td><td>43.4</td><td>64.5</td><td>55.2</td>
             </tr>
           </tbody>
@@ -306,11 +526,10 @@
 
       <div class="table-container">
         <table class="table is-bordered is-striped is-hoverable is-fullwidth">
-          <caption>Comparison on the ReasonSeg benchmark.</caption>
+          <caption>Comparison on ReasonSeg benchmark (LLaVA).</caption>
           <thead>
             <tr>
               <th rowspan="2">Method</th>
-              <th rowspan="2">Model</th>
               <th colspan="2">ReasonSeg-Val</th>
               <th colspan="2">ReasonSeg-Test</th>
             </tr>
@@ -324,72 +543,75 @@
           <tbody>
             <tr>
               <td>LISA</td>
-              <td>LLaVA-v1.5-7B</td>
               <td>53.6</td><td>52.3</td><td>48.7</td><td>48.8</td>
             </tr>
             <tr>
               <td>LISA (ft)</td>
-              <td>LLaVA-v1.5-7B</td>
-              <td>61.3</td><td>62.9</td><td>55.6</td><td>56.9</td>
+              <td class="second-best">61.3</td><td class="second-best">62.9</td><td>55.6</td><td>56.9</td>
             </tr>
             <tr>
               <td>READ (ft)</td>
-              <td>LLaVA-v1.5-7B</td>
-              <td>59.8</td><td>67.6</td><td>58.5</td><td>58.6</td>
+              <td>59.8</td><td class="best">67.6</td><td class="second-best">58.5</td><td class="second-best">58.6</td>
             </tr>
             <tr class="highlight-row">
               <td>Rea<sup>2</sup>Seg (Top 1)</td>
-              <td>LLaVA-v1.5-7B</td>
-              <td>61.8</td><td>56.0</td><td>60.3</td><td>59.2</td>
+              <td class="best">61.8</td><td>56.0</td><td class="best">60.3</td><td class="best">59.2</td>
             </tr>
             <tr>
-              <td><strong>Rea<sup>2</sup>Seg (Top 3)</strong></td>
-              <td>LLaVA-v1.5-7B</td>
+              <td>Rea<sup>2</sup>Seg (Top 3)</td>
               <td>67.5</td><td>60.2</td><td>65.5</td><td>64.8</td>
             </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-container">
+        <table class="table is-bordered is-striped is-hoverable is-fullwidth">
+          <caption>Comparison on ReasonSeg benchmark (Qwen-VL).</caption>
+          <thead>
+            <tr>
+              <th rowspan="2">Method</th>
+              <th colspan="2">ReasonSeg-Val</th>
+              <th colspan="2">ReasonSeg-Test</th>
+            </tr>
+            <tr>
+              <th>gIoU</th>
+              <th>cIoU</th>
+              <th>gIoU</th>
+              <th>cIoU</th>
+            </tr>
+          </thead>
+          <tbody>
             <tr>
               <td>RSVP</td>
-              <td>Qwen2-VL-7B</td>
               <td>58.6</td><td>48.5</td><td>56.6</td><td>51.6</td>
             </tr>
             <tr>
               <td>LENS (ft)</td>
-              <td>Qwen2.5-VL-3B</td>
-              <td>62.1</td><td>64.9</td><td>57.2</td><td>58.0</td>
-            </tr>
-            <tr>
-              <td>UniPixel</td>
-              <td>Qwen2.5-VL-3B</td>
-              <td>64.0</td><td>56.2</td><td>--</td><td>--</td>
+              <td>62.1</td><td class="second-best">64.9</td><td>57.2</td><td class="second-best">58.0</td>
             </tr>
             <tr>
               <td>COPRS</td>
-              <td>Qwen2.5-VL-3B</td>
               <td>61.3</td><td>60.6</td><td>57.8</td><td>52.7</td>
             </tr>
             <tr>
               <td>Seg-R1</td>
-              <td>Qwen2.5-VL-3B</td>
               <td>60.8</td><td>56.2</td><td>55.3</td><td>46.6</td>
             </tr>
             <tr>
               <td>Seg-Zero</td>
-              <td>Qwen2.5-VL-7B</td>
               <td>62.6</td><td>62.0</td><td>57.5</td><td>52.0</td>
             </tr>
             <tr>
               <td>SAM-R1</td>
-              <td>Qwen2.5-VL-7B</td>
-              <td>64.0</td><td>55.8</td><td>60.2</td><td>54.3</td>
+              <td class="best">64.0</td><td>55.8</td><td class="second-best">60.2</td><td>54.3</td>
             </tr>
             <tr class="highlight-row">
               <td>Rea<sup>2</sup>Seg (Top 1)</td>
-              <td>Qwen2.5-VL-3B</td>
-              <td>64.0</td><td>65.6</td><td>62.1</td><td>62.3</td>
+              <td class="best">64.0</td><td class="best">65.6</td><td class="best">62.1</td><td class="best">62.3</td>
             </tr>
             <tr>
-              <td><strong>Rea<sup>2</sup>Seg (Top 3)</strong></td>
-              <td>Qwen2.5-VL-3B</td>
+              <td>Rea<sup>2</sup>Seg (Top 3)</td>
               <td>68.4</td><td>70.0</td><td>66.6</td><td>65.5</td>
             </tr>
           </tbody>
@@ -425,8 +647,19 @@
     <div class="container">
       <div class="content has-text-centered">
         <p>
-          Website adapted from the
-          <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>.
+          This page was built using the
+          <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>,
+          which was adopted from the
+          <a href="https://nerfies.github.io/">Nerfies</a> project page.
+        </p>
+        <p>
+          <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+            <img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png">
+          </a>
+        </p>
+        <p>
+          This website is licensed under a
+          <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
         </p>
       </div>
     </div>
@@ -439,487 +672,3 @@
   <script src="static/js/index.js"></script>
 </body>
 </html>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <!-- Primary Meta Tags -->
-  <meta name="title" content="Rea2Seg: Reasoning Segmentation via Mask Generation and Selection">
-  <meta name="description" content="Rea2Seg is a two-stage framework for reasoning segmentation that discovers candidate masks and reranks them with multimodal reasoning.">
-  <meta name="keywords" content="Rea2Seg, reasoning segmentation, multimodal large language models, image segmentation, mask selection, ReasonSeg-SGDR">
-  <meta name="author" content="AUTHOR_NAMES">
-  <meta name="robots" content="index, follow">
-  <meta name="language" content="English">
-  
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="INSTITUTION_OR_LAB_NAME">
-  <meta property="og:title" content="Rea2Seg: Reasoning Segmentation via Mask Generation and Selection">
-  <meta property="og:description" content="A project page for Rea2Seg, ReasonSeg-SGDR, and the Rea2Seg-16K reasoning segmentation dataset.">
-  <meta property="og:url" content="https://rea2seg-org.github.io">
-  <meta property="og:image" content="https://rea2seg-org.github.io/static/images/social_preview.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Rea2Seg project preview">
-  <meta property="article:published_time" content="2026-01-01T00:00:00.000Z">
-  <meta property="article:author" content="AUTHOR_NAMES">
-  <meta property="article:section" content="Research">
-  <meta property="article:tag" content="reasoning segmentation">
-  <meta property="article:tag" content="multimodal large language models">
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@YOUR_TWITTER_HANDLE">
-  <meta name="twitter:creator" content="@AUTHOR_TWITTER_HANDLE">
-  <meta name="twitter:title" content="Rea2Seg: Reasoning Segmentation via Mask Generation and Selection">
-  <meta name="twitter:description" content="Rea2Seg discovers candidate masks and reranks them with multimodal reasoning for complex segmentation queries.">
-  <meta name="twitter:image" content="https://rea2seg-org.github.io/static/images/social_preview.png">
-  <meta name="twitter:image:alt" content="Rea2Seg project preview">
-
-  <!-- Academic/Research Specific -->
-  <meta name="citation_title" content="Rea2Seg: Reasoning Segmentation via Mask Generation and Selection">
-  <meta name="citation_author" content="AUTHOR_LAST, AUTHOR_FIRST">
-  <meta name="citation_publication_date" content="2026">
-  <meta name="citation_conference_title" content="CONFERENCE_NAME">
-  <meta name="citation_pdf_url" content="https://rea2seg-org.github.io/static/pdfs/rea2seg.pdf">
-  
-  <!-- Additional SEO -->
-  <meta name="theme-color" content="#2563eb">
-  <meta name="msapplication-TileColor" content="#2563eb">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  
-  <!-- Preconnect for performance -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://ajax.googleapis.com">
-  <link rel="preconnect" href="https://documentcloud.adobe.com">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-
-
-  <title>Rea2Seg | Academic Project Page</title>
-  
-  <!-- Favicon and App Icons -->
-  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
-  <link rel="apple-touch-icon" href="static/images/favicon.ico">
-  
-  <!-- Critical CSS - Load synchronously -->
-  <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
-  
-  <!-- Non-critical CSS - Load asynchronously -->
-  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  
-  <!-- Fallback for browsers that don't support preload -->
-  <noscript>
-    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  </noscript>
-  
-  <!-- Fonts - Optimized loading -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Defer non-critical JavaScript -->
-  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
-  <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script defer src="static/js/bulma-carousel.min.js"></script>
-  <script defer src="static/js/bulma-slider.min.js"></script>
-  <script defer src="static/js/index.js"></script>
-  
-  <!-- Structured Data for Academic Papers -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
-    "headline": "Rea2Seg: Reasoning Segmentation via Mask Generation and Selection",
-    "description": "Rea2Seg is a two-stage framework for reasoning segmentation that discovers candidate masks and reranks them with multimodal reasoning.",
-    "author": [
-      {
-        "@type": "Person",
-        "name": "AUTHOR_NAME",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "INSTITUTION_NAME"
-        }
-      }
-    ],
-    "datePublished": "2026-01-01",
-    "publisher": {
-      "@type": "Organization",
-      "name": "CONFERENCE_OR_JOURNAL_NAME"
-    },
-    "url": "https://rea2seg-org.github.io",
-    "image": "https://rea2seg-org.github.io/static/images/social_preview.png",
-    "keywords": ["Rea2Seg", "reasoning segmentation", "multimodal large language models", "image segmentation", "mask selection"],
-    "abstract": "Rea2Seg reformulates reasoning segmentation as candidate mask discovery followed by discriminative mask selection, and introduces ReasonSeg-SGDR plus a 16K-sample training dataset.",
-    "citation": "BIBTEX_CITATION_PLACEHOLDER",
-    "isAccessibleForFree": true,
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "mainEntity": {
-      "@type": "WebPage",
-      "@id": "https://rea2seg-org.github.io"
-    },
-    "about": [
-      {
-        "@type": "Thing",
-        "name": "Reasoning Segmentation"
-      },
-      {
-        "@type": "Thing", 
-        "name": "Multimodal Large Language Models"
-      }
-    ]
-  }
-  </script>
-  
-  <!-- Website/Organization Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "INSTITUTION_OR_LAB_NAME",
-    "url": "https://YOUR_INSTITUTION_WEBSITE.com",
-    "logo": "https://rea2seg-org.github.io/static/images/favicon.ico",
-    "sameAs": [
-      "https://twitter.com/YOUR_TWITTER_HANDLE",
-      "https://github.com/YOUR_GITHUB_USERNAME"
-    ]
-  }
-  </script>
-</head>
-<body>
-
-
-  <!-- Scroll to Top Button -->
-  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
-    <i class="fas fa-chevron-up"></i>
-  </button>
-
-  <!-- More Works Dropdown -->
-  <div class="more-works-container">
-    <button class="more-works-btn" onclick="toggleMoreWorks()" title="View related works">
-      <i class="fas fa-flask"></i>
-      Related Works
-      <i class="fas fa-chevron-down dropdown-arrow"></i>
-    </button>
-    <div class="more-works-dropdown" id="moreWorksDropdown">
-      <div class="dropdown-header">
-        <h4>Related Works</h4>
-        <button class="close-btn" onclick="toggleMoreWorks()">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <div class="works-list">
-        <a href="https://arxiv.org/abs/PLACEHOLDER_REASONING_SEGMENTATION" class="work-item" target="_blank">
-          <div class="work-info">
-            <h5>Related Reasoning Segmentation Paper</h5>
-            <p>Placeholder link for a related segmentation or reasoning work.</p>
-            <span class="work-venue">Venue Year</span>
-          </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
-        <a href="https://arxiv.org/abs/PLACEHOLDER_MLLM_SEGMENTATION" class="work-item" target="_blank">
-          <div class="work-info">
-            <h5>Related MLLM Segmentation Paper</h5>
-            <p>Placeholder link for a multimodal segmentation baseline or extension.</p>
-            <span class="work-venue">Venue Year</span>
-          </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
-        <a href="https://arxiv.org/abs/PLACEHOLDER_BENCHMARK" class="work-item" target="_blank">
-          <div class="work-info">
-            <h5>Related Benchmark Paper</h5>
-            <p>Placeholder link for benchmark context or dataset comparisons.</p>
-            <span class="work-venue">Venue Year</span>
-          </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <main id="main-content">
-    <section class="hero publication-header">
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <div class="columns is-centered">
-            <div class="column has-text-centered">
-              <h1 class="title is-1 publication-title">Rea<sup>2</sup>Seg: Reasoning Segmentation via Mask Generation and Selection</h1>
-              <div class="is-size-5 publication-authors">
-                <span class="author-block"><a href="https://YOUR_AUTHOR_LINK_1" target="_blank">First Author</a>,</span>
-                <span class="author-block"><a href="https://YOUR_AUTHOR_LINK_2" target="_blank">Second Author</a>,</span>
-                <span class="author-block"><a href="https://YOUR_AUTHOR_LINK_3" target="_blank">Third Author</a></span>
-              </div>
-
-              <div class="is-size-5 publication-authors">
-                <span class="author-block">Institution Name<br>Conference / Journal 2026</span>
-              </div>
-
-              <div class="publication-links">
-                <span class="link-block">
-                  <a href="https://rea2seg-org.github.io/static/pdfs/rea2seg.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                    <span>Paper</span>
-                  </a>
-                </span>
-                <span class="link-block">
-                  <a href="https://github.com/YOUR_ORG/Rea2Seg" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fab fa-github"></i></span>
-                    <span>Code</span>
-                  </a>
-                </span>
-                <span class="link-block">
-                  <a href="https://huggingface.co/datasets/YOUR_ORG/Rea2Seg-16K" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fas fa-database"></i></span>
-                    <span>Dataset</span>
-                  </a>
-                </span>
-                <span class="link-block">
-                  <a href="https://rea2seg-org.github.io/benchmark" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fas fa-chart-bar"></i></span>
-                    <span>Bench</span>
-                  </a>
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="hero teaser">
-      <div class="container is-max-desktop">
-        <div class="hero-body">
-          <figure class="project-figure">
-            <img src="static/images/rea2seg_teaser_placeholder.svg" alt="Rea2Seg teaser placeholder" loading="lazy">
-            <figcaption>Placeholder teaser figure. Replace with the main Rea<sup>2</sup>Seg overview image.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="section hero is-light" id="abstract">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered has-text-centered">
-          <div class="column is-four-fifths">
-            <h2 class="title is-3">Abstract</h2>
-            <div class="content has-text-justified">
-              <p>The rapid development of pretrained foundation models has enabled more general image segmentation. Multimodal Large Language Models (MLLMs) have been widely explored for image segmentation with complex queries that require high-level reasoning. Despite promising progress, existing methods are often constrained by limited training data and the gap between MLLMs and mask generation modules.</p>
-              <p>To better transfer MLLMs' perception and reasoning ability to complex reasoning-based segmentation tasks, we propose a two-stage framework, Rea<sup>2</sup>Seg, for mask generation and selection. The framework first identifies potential regions as candidate masks based on the attention maps of a segmentation MLLM. It then employs an MLLM to reason over the question and candidate masks and assign a score to each mask. The final segmentation result is obtained by reranking candidates and selecting the highest-scoring mask.</p>
-              <p>We introduce ReasonSeg-SGDR, a benchmark that evaluates perception, grounding, and reasoning across discriminative recognition, spatial reasoning, geometric reasoning, and multi-step reasoning with fine-grained mask annotations. We also collect a 16K-sample training dataset with detailed chain-of-thought annotations and convert it into a mask-scoring dataset. Experiments on ReasonSeg-SGDR and ReasonSeg demonstrate the effectiveness of Rea<sup>2</sup>Seg as a unified mask generation and selection framework.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="method">
-      <div class="container is-max-desktop">
-        <h2 class="title is-3 has-text-centered">Method Overview</h2>
-        <figure class="project-figure">
-          <img src="static/images/rea2seg_method_placeholder.svg" alt="Rea2Seg method overview placeholder" loading="lazy">
-          <figcaption>Placeholder method figure. Replace with the Rea<sup>2</sup>Seg mask generation and selection pipeline.</figcaption>
-        </figure>
-        <div class="content has-text-justified">
-          <p>Rea<sup>2</sup>Seg reformulates reasoning segmentation as candidate discovery followed by discriminative mask selection. Candidate masks are generated from attention-guided regions, then an MLLM jointly interprets the language query, image content, and candidate masks to assign mask scores. The top-ranked candidate is used as the final segmentation output.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section hero is-light" id="benchmark">
-      <div class="container">
-        <h2 class="title is-3 has-text-centered">ReasonSeg-SGDR Overview</h2>
-        <figure class="project-figure is-max-desktop">
-          <img src="static/images/reasonseg_sgdr_placeholder.svg" alt="ReasonSeg-SGDR benchmark placeholder" loading="lazy">
-          <figcaption>Placeholder benchmark figure. Replace with the ReasonSeg-SGDR overview visualization.</figcaption>
-        </figure>
-        <div class="table-container project-table-container">
-          <table class="table is-bordered is-striped is-hoverable is-fullwidth project-table">
-            <caption>Summary of the ReasonSeg-SGDR benchmark.</caption>
-            <thead>
-              <tr>
-                <th>Reasoning Types</th>
-                <th>Component Categories</th>
-                <th>Sources</th>
-                <th># Samples</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Discriminative</td>
-                <td>Camouflage, Occlusion, Thin</td>
-                <td>CAMO, OCHuman, ThinObject5K, MMCSBench</td>
-                <td>278</td>
-              </tr>
-              <tr>
-                <td>Geometric</td>
-                <td>Relative size, Relative position, Ordinal relation, Shared attributes</td>
-                <td>CLEVR-Ref+</td>
-                <td>396</td>
-              </tr>
-              <tr>
-                <td>Spatial</td>
-                <td>Spatial relation, Relative distance, Counting</td>
-                <td>EntitySeg</td>
-                <td>270</td>
-              </tr>
-              <tr>
-                <td>Multi-step</td>
-                <td>Visual detail, OCR, Part-instance Relation, Spatial Relation, Comparative, Commonsense</td>
-                <td>MME, VCR, EntitySeg, gRefCOCO, MASKGROUPS-HQ</td>
-                <td>245</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="dataset">
-      <div class="container is-max-desktop">
-        <h2 class="title is-3 has-text-centered">Rea<sup>2</sup>Seg-16K Sample Demo</h2>
-        <figure class="project-figure">
-          <img src="static/images/rea2seg_16k_placeholder.svg" alt="Rea2Seg-16K sample demo placeholder" loading="lazy">
-          <figcaption>Placeholder dataset figure. Replace with representative Rea<sup>2</sup>Seg-16K examples and annotations.</figcaption>
-        </figure>
-        <div class="content has-text-justified">
-          <p>Rea<sup>2</sup>Seg-16K contains reasoning segmentation samples with detailed chain-of-thought annotations. The dataset is further converted into a mask-scoring format to train MLLMs to understand visual masks, reason over language queries, and assign accurate scores.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section hero is-light" id="performance">
-      <div class="container">
-        <h2 class="title is-3 has-text-centered">Performance</h2>
-        <div class="content has-text-centered">
-          <p>Best results are shown in <strong>bold</strong>, second-best results are <u>underlined</u>, and highlighted rows mark Rea<sup>2</sup>Seg Top-1 results. Top-3 rows report the result obtained by selecting the best mask from the top-3 candidates after reranking.</p>
-        </div>
-
-        <div class="table-container project-table-container">
-          <table class="table is-bordered is-striped is-hoverable is-fullwidth project-table performance-table">
-            <caption>Comparison on the ReasonSeg-SGDR benchmark.</caption>
-            <thead>
-              <tr>
-                <th rowspan="2">Method</th>
-                <th rowspan="2">Model</th>
-                <th colspan="2">Disc.</th>
-                <th colspan="2">Geo.</th>
-                <th colspan="2">Spatial</th>
-                <th colspan="2">Multi.</th>
-                <th colspan="2">Avg.</th>
-              </tr>
-              <tr>
-                <th>gIoU</th><th>cIoU</th>
-                <th>gIoU</th><th>cIoU</th>
-                <th>gIoU</th><th>cIoU</th>
-                <th>gIoU</th><th>cIoU</th>
-                <th>gIoU</th><th>cIoU</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>LISA</td><td>LLaVA-v1-7B</td><td>26.9</td><td>16.9</td><td>25.1</td><td>19.3</td><td>28.4</td><td>24.1</td><td>28.4</td><td>19.2</td><td>27.2</td><td>19.9</td></tr>
-              <tr><td>CoReS</td><td>LLaVA-v0-7B</td><td><u>34.3</u></td><td><u>39.0</u></td><td>25.3</td><td>17.9</td><td>38.6</td><td>28.9</td><td>34.4</td><td><u>22.4</u></td><td>33.2</td><td><u>27.1</u></td></tr>
-              <tr><td>SESAME</td><td>LLaVA-v1.5-7B</td><td>21.7</td><td>7.3</td><td>25.5</td><td>21.9</td><td>36.0</td><td>28.6</td><td>33.3</td><td>18.7</td><td>29.1</td><td>19.1</td></tr>
-              <tr><td>READ</td><td>LLaVA-v1.5-7B</td><td>27.6</td><td>15.2</td><td><u>29.3</u></td><td><u>22.7</u></td><td><u>46.5</u></td><td><u>36.9</u></td><td><u>34.8</u></td><td>21.3</td><td><u>34.6</u></td><td>24.0</td></tr>
-              <tr class="highlight-row"><td><strong>Rea<sup>2</sup>Seg (Top 1)</strong></td><td>LLaVA-v1.5-7B</td><td><strong>44.5</strong></td><td><strong>56.1</strong></td><td><strong>60.0</strong></td><td><strong>49.9</strong></td><td><strong>56.4</strong></td><td><strong>48.8</strong></td><td><strong>41.6</strong></td><td><strong>28.7</strong></td><td><strong>50.6</strong></td><td><strong>45.9</strong></td></tr>
-              <tr><td><strong>Rea<sup>2</sup>Seg (Top 3)</strong></td><td>LLaVA-v1.5-7B</td><td>51.9</td><td>62.3</td><td>64.9</td><td>53.7</td><td>65.6</td><td>57.7</td><td>51.1</td><td>40.7</td><td>58.4</td><td>53.6</td></tr>
-              <tr><td>LENS-CoT</td><td>Qwen2.5-VL-3B</td><td>45.9</td><td>34.5</td><td>46.7</td><td>30.8</td><td>49.3</td><td>39.8</td><td>40.8</td><td>24.0</td><td>45.7</td><td>32.3</td></tr>
-              <tr><td>Seg-Zero</td><td>Qwen2.5-VL-7B</td><td>45.5</td><td>44.0</td><td>44.0</td><td><u>48.2</u></td><td><strong>62.0</strong></td><td><strong>51.3</strong></td><td><strong>51.6</strong></td><td><strong>42.2</strong></td><td>50.7</td><td><u>46.4</u></td></tr>
-              <tr><td>GPT-5-mini</td><td>Qwen2.5-VL-3B</td><td><strong>51.9</strong></td><td><strong>60.2</strong></td><td><u>68.3</u></td><td>29.8</td><td>54.7</td><td>35.9</td><td>43.7</td><td>21.7</td><td><u>54.7</u></td><td>36.9</td></tr>
-              <tr class="highlight-row"><td><strong>Rea<sup>2</sup>Seg (Top 1)</strong></td><td>Qwen2.5-VL-3B</td><td><u>48.9</u></td><td><u>48.8</u></td><td><strong>73.1</strong></td><td><strong>61.8</strong></td><td><u>58.8</u></td><td><u>49.8</u></td><td><u>45.4</u></td><td><u>32.2</u></td><td><strong>56.6</strong></td><td><strong>48.2</strong></td></tr>
-              <tr><td><strong>Rea<sup>2</sup>Seg (Top 3)</strong></td><td>Qwen2.5-VL-3B</td><td>56.8</td><td>59.4</td><td>78.6</td><td>56.0</td><td>67.6</td><td>62.1</td><td>55.0</td><td>43.4</td><td>64.5</td><td>55.2</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="table-container project-table-container">
-          <table class="table is-bordered is-striped is-hoverable is-fullwidth project-table performance-table">
-            <caption>Comparison on the ReasonSeg benchmark.</caption>
-            <thead>
-              <tr>
-                <th rowspan="2">Method</th>
-                <th rowspan="2">Model</th>
-                <th colspan="2">ReasonSeg-Val</th>
-                <th colspan="2">ReasonSeg-Test</th>
-              </tr>
-              <tr>
-                <th>gIoU</th><th>cIoU</th>
-                <th>gIoU</th><th>cIoU</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>LISA</td><td>LLaVA-v1.5-7B</td><td>53.6</td><td>52.3</td><td>48.7</td><td>48.8</td></tr>
-              <tr><td>LISA (ft)</td><td>LLaVA-v1.5-7B</td><td><u>61.3</u></td><td><u>62.9</u></td><td>55.6</td><td>56.9</td></tr>
-              <tr><td>READ (ft)</td><td>LLaVA-v1.5-7B</td><td>59.8</td><td><strong>67.6</strong></td><td><u>58.5</u></td><td><u>58.6</u></td></tr>
-              <tr class="highlight-row"><td><strong>Rea<sup>2</sup>Seg (Top 1)</strong></td><td>LLaVA-v1.5-7B</td><td><strong>61.8</strong></td><td>56.0</td><td><strong>60.3</strong></td><td><strong>59.2</strong></td></tr>
-              <tr><td><strong>Rea<sup>2</sup>Seg (Top 3)</strong></td><td>LLaVA-v1.5-7B</td><td>67.5</td><td>60.2</td><td>65.5</td><td>64.8</td></tr>
-              <tr><td>RSVP</td><td>Qwen2-VL-7B</td><td>58.6</td><td>48.5</td><td>56.6</td><td>51.6</td></tr>
-              <tr><td>LENS (ft)</td><td>Qwen2.5-VL-3B</td><td>62.1</td><td><u>64.9</u></td><td>57.2</td><td><u>58.0</u></td></tr>
-              <tr><td>UniPixel</td><td>Qwen2.5-VL-3B</td><td><u>64.0</u></td><td>56.2</td><td>--</td><td>--</td></tr>
-              <tr><td>COPRS</td><td>Qwen2.5-VL-3B</td><td>61.3</td><td>60.6</td><td>57.8</td><td>52.7</td></tr>
-              <tr><td>Seg-R1</td><td>Qwen2.5-VL-3B</td><td>60.8</td><td>56.2</td><td>55.3</td><td>46.6</td></tr>
-              <tr><td>Seg-Zero</td><td>Qwen2.5-VL-7B</td><td>62.6</td><td>62.0</td><td>57.5</td><td>52.0</td></tr>
-              <tr><td>SAM-R1</td><td>Qwen2.5-VL-7B</td><td><u>64.0</u></td><td>55.8</td><td><u>60.2</u></td><td><u>54.3</u></td></tr>
-              <tr class="highlight-row"><td><strong>Rea<sup>2</sup>Seg (Top 1)</strong></td><td>Qwen2.5-VL-3B</td><td><strong>64.0</strong></td><td><strong>65.6</strong></td><td><strong>62.1</strong></td><td><strong>62.3</strong></td></tr>
-              <tr><td><strong>Rea<sup>2</sup>Seg (Top 3)</strong></td><td>Qwen2.5-VL-3B</td><td>68.4</td><td>70.0</td><td>66.6</td><td>65.5</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="BibTeX">
-      <div class="container is-max-desktop content">
-        <div class="bibtex-header">
-          <h2 class="title">BibTeX</h2>
-          <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
-            <i class="fas fa-copy"></i>
-            <span class="copy-text">Copy</span>
-          </button>
-        </div>
-        <pre id="bibtex-code"><code>@article{rea2seg2026,
-  title={Rea2Seg: Reasoning Segmentation via Mask Generation and Selection},
-  author={Author Names},
-  journal={Conference or Journal Name},
-  year={2026},
-  url={https://rea2seg-org.github.io}
-}</code></pre>
-      </div>
-    </section>
-  </main>
-
-
-  <footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-
-          <p>
-            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-
-        </div>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<!-- Statcounter tracking code -->
-  
-<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
-
-    <!-- End of Statcounter Code -->
-
-  </body>
-  </html>

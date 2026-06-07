@@ -209,6 +209,55 @@
       font-weight: 700;
     }
 
+    .resource-callout {
+      background: linear-gradient(135deg, #f5f3ff 0%, #ecfdf5 100%);
+      border: 2px solid #c7d2fe;
+      border-radius: 16px;
+      box-shadow: 0 8px 28px rgb(79 70 229 / 0.1);
+      margin-top: 2.75rem;
+      padding: 2rem 2.25rem;
+      text-align: center;
+    }
+
+    .resource-callout-label {
+      color: #6366f1;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    .resource-callout-text {
+      color: #0f172a;
+      font-size: 1.42rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.7;
+      margin: 0;
+      text-align: center;
+    }
+
+    .resource-callout-text .resource-benchmark {
+      color: #6d28d9;
+      font-weight: 800;
+    }
+
+    .resource-callout-text .resource-dataset {
+      color: #047857;
+      font-weight: 800;
+    }
+
+    .resource-callout-text a {
+      border-bottom: 2px solid currentColor;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .resource-callout-text a:hover {
+      opacity: 0.75;
+    }
+
     /* Summary of ReasonSeg-SGDR table */
     .sgdr-summary-table th,
     .sgdr-summary-table td {
@@ -279,7 +328,7 @@
                 </a>
               </span>
               <span class="link-block">
-                <a href="#" class="external-link button is-normal is-rounded is-dark">
+                <a href="https://github.com/snowball521/Rea2Seg" class="external-link button is-normal is-rounded is-dark">
                   <span class="icon"><i class="fab fa-github"></i></span>
                   <span>Code</span>
                 </a>
@@ -348,9 +397,9 @@
           The rapid development of pretrained foundation models has enabled more general image segmentation.
           Multimodal Large Language Models (MLLMs) have been widely explored for image segmentation with complex
           queries that require high-level reasoning. Despite promising progress, existing methods are often
-          constrained by limited training data and the gap between MLLMs and mask generation modules. To better
+          constrained by limited training data and the gap between MLLMs and mask generation modules. <strong>To better
           transfer MLLMs' perception and reasoning ability to complex reasoning-based segmentation tasks, we propose
-          <strong>a two-stage framework, Rea<sup>2</sup>Seg</strong>, for mask generation and selection.
+          a two-stage framework, Rea<sup>2</sup>Seg, for mask generation and selection.</strong>
         </p>
         <p>
           Specifically, the framework first identifies potential regions as candidate masks based on the attention
@@ -361,20 +410,31 @@
         </p>
         <p>
           We also observe that a large portion of questions in existing benchmarks focus on commonsense reasoning
-          and do not fully require joint visual observation and reasoning. To address this issue, we introduce
-          <strong>a new benchmark, ReasonSeg-SGDR</strong>, which comprehensively evaluates a model's perception, grounding, and reasoning
+          and do not fully require joint visual observation and reasoning. <strong>To address this issue, we introduce
+          a new benchmark, ReasonSeg-SGDR, which comprehensively evaluates a model's perception, grounding, and reasoning
           abilities across multiple dimensions, including discriminative recognition, spatial reasoning, geometric
-          reasoning, and multi-step reasoning, with fine-grained mask annotations.
+          reasoning, and multi-step reasoning, with fine-grained mask annotations.</strong>
         </p>
         <p>
-          In addition, we collect <strong>a 16K-sample training dataset, Rea<sup>2</sup>Seg-16K</strong>, for reasoning segmentation with detailed
-          chain-of-thought annotations. We further convert this dataset into a mask-scoring dataset to enhance
+          <strong>In addition, we collect a 16K-sample training dataset, Rea<sup>2</sup>Seg-16K, for reasoning segmentation with detailed
+          chain-of-thought annotations.</strong> We further convert this dataset into a mask-scoring dataset to enhance
           MLLMs' ability to jointly interpret multimodal queries and candidate masks, and to assign scores through
           reasoning.
         </p>
         <p>
           Experimental results on ReasonSeg-SGDR and ReasonSeg demonstrate the effectiveness of the unified mask generation and selection framework.
         </p>
+
+        <div class="resource-callout">
+          <p class="resource-callout-label"><i class="fas fa-bullhorn" aria-hidden="true"></i> Try Our Resources</p>
+          <p class="resource-callout-text">
+            Feel free to use
+            <a href="https://huggingface.co/datasets/snowball521/ReasonSeg-SGDR" class="resource-benchmark" target="_blank" rel="noopener noreferrer"><strong>ReasonSeg-SGDR</strong></a>
+            to evaluate your methods and
+            <a href="https://huggingface.co/datasets/snowball521/Rea2Seg-16K" class="resource-dataset" target="_blank" rel="noopener noreferrer"><strong>Rea<sup>2</sup>Seg-16K</strong></a>
+            to enhance your models' reasoning and grounding abilities.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -413,7 +473,7 @@
             <tr>
               <td>Discriminative</td>
               <td>Camouflage, Occlusion, Thin</td>
-              <td>278</td>
+              <td>279</td>
             </tr>
             <tr>
               <td>Geometric</td>
@@ -657,7 +717,7 @@
     <div class="container is-max-desktop">
       <h2 class="title is-3">BibTeX</h2>
       <div class="content">
-        <p>This is the main flow I want my paper webpage be link.</p>
+        <p>If you find this work useful, please cite:</p>
         <pre class="bibtex-box" id="bibtex-code">@article{rea2seg,
   title   = {Rea2Seg},
   author  = {Placeholder},

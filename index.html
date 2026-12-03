@@ -363,6 +363,7 @@
               </span>
             </div>
 
+            <p class="mt-4"><strong>News</strong> — Rea<sup>2</sup>Seg has been accepted to WACV 2027.</p>
           </div>
         </div>
       </div>
@@ -411,34 +412,30 @@
       <div class="content is-size-5">
         <p>
           The rapid development of pretrained foundation models has enabled more general image segmentation.
-          Multimodal Large Language Models (MLLMs) have been widely explored for image segmentation with complex
+          Multimodal large language models (MLLMs) have been widely explored for image segmentation under complex
           queries that require high-level reasoning. Despite promising progress, existing methods are often
-          constrained by limited training data and the gap between MLLMs and mask generation modules. <strong>To better
-          transfer MLLMs' perception and reasoning ability to complex reasoning-based segmentation tasks, we propose
-          a two-stage framework, Rea<sup>2</sup>Seg, for mask generation and selection.</strong>
+          limited by the mismatch between MLLM token embeddings and the fine-grained representations required for
+          mask generation. <strong>To better leverage the perception and reasoning capabilities of MLLMs for complex
+          reasoning segmentation tasks, we propose Rea<sup>2</sup>Seg, a two-stage framework for mask generation
+          and selection.</strong>
         </p>
         <p>
-          Specifically, the framework first identifies potential regions as candidate masks based on the attention
-          maps of a segmentation MLLM. It then employs an MLLM to reason over the question and candidate masks and
-          assign a score to each mask. The final segmentation result is obtained by reranking the candidates and
-          selecting the highest-scoring mask, reformulating image segmentation as candidate discovery followed by
-          discriminative mask selection.
+          First, Rea<sup>2</sup>Seg introduces an attention-guided proposal strategy to discover candidate masks with
+          a segmentation MLLM. Then, it performs multi-mask comparative evaluation, where an MLLM jointly reasons
+          over the query and multiple candidates to identify the most appropriate mask. This reformulates reasoning
+          segmentation as query-aware candidate discovery followed by discriminative mask selection.
         </p>
         <p>
-          We also observe that a large portion of questions in existing benchmarks focus on commonsense reasoning
-          and do not fully require joint visual observation and reasoning. <strong>To address this issue, we introduce
-          a new benchmark, ReasonSeg-SGDR, which comprehensively evaluates a model's perception, grounding, and reasoning
-          abilities across multiple dimensions, including discriminative recognition, spatial reasoning, geometric
-          reasoning, and multi-step reasoning, with fine-grained mask annotations.</strong>
+          We also observe that existing benchmarks are largely dominated by commonsense questions, whose answers can
+          often be inferred without requiring detailed visual analysis. As a result, they may not fully evaluate a
+          model’s ability to jointly perform visual perception and reasoning for segmentation. <strong>To address
+          this limitation, we introduce ReasonSeg-SGDR, a new benchmark designed to assess fine-grained reasoning
+          segmentation across diverse dimensions, including discriminative, spatial, geometric, and multi-step
+          reasoning.</strong>
         </p>
         <p>
-          <strong>In addition, we collect a 16K-sample training dataset, Rea<sup>2</sup>Seg-16K, for reasoning segmentation with detailed
-          chain-of-thought annotations.</strong> We further convert this dataset into a mask-scoring dataset to enhance
-          MLLMs' ability to jointly interpret multimodal queries and candidate masks, and to assign scores through
-          reasoning.
-        </p>
-        <p>
-          Experimental results on ReasonSeg-SGDR and ReasonSeg demonstrate the effectiveness of the unified mask generation and selection framework.
+          Experiments on ReasonSeg-SGDR and ReasonSeg demonstrate the effectiveness of the two-stage mask generation
+          and selection framework.
         </p>
       </div>
     </div>
